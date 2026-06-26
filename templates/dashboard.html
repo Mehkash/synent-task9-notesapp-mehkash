@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | NovaNote</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="container">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">NovaNote</p>
+                <h1>Welcome, {{ username }}</h1>
+            </div>
+            <nav class="actions">
+                <a class="button" href="{{ url_for('add_note') }}">Add Note</a>
+                <a class="button secondary" href="{{ url_for('logout') }}">Logout</a>
+            </nav>
+        </header>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="messages">
+                    {% for category, message in messages %}
+                        <p class="message {{ category }}">{{ message }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        {% if notes %}
+            <section class="notes-grid">
+                {% for note in notes %}
+                    <article class="note-card">
+                        <h2>{{ note['title'] }}</h2>
+                        <p>{{ note['content'] }}</p>
+                        <div class="note-actions">
+                            <a class="text-button" href="{{ url_for('edit_note', id=note['id']) }}">Edit</a>
+                            <form method="POST" action="{{ url_for('delete_note', id=note['id']) }}">
+                                <button class="danger-button" type="submit">Delete</button>
+                            </form>
+                        </div>
+                    </article>
+                {% endfor %}
+            </section>
+        {% else %}
+            <section class="empty-state">
+                <h2>No notes yet</h2>
+                <p>Create your first note to see it here.</p>
+                <a class="button" href="{{ url_for('add_note') }}">Add Note</a>
+            </section>
+        {% endif %}
+    </main>
+</body>
+</html>
