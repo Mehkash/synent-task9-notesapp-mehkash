@@ -53,6 +53,13 @@ NovaNote/
 
 You can add screenshots of the application here.
 
+<img width="1512" height="826" alt="image" src="https://github.com/user-attachments/assets/58aecef8-a5d0-4800-bb43-cf24acc5136c" />
+<img width="1512" height="827" alt="image" src="https://github.com/user-attachments/assets/85cb4161-1bb0-4917-a6a2-8bbfb64e42fa" />
+<img width="1512" height="827" alt="image" src="https://github.com/user-attachments/assets/c29cdcb4-da38-4a93-b3cf-afdaf1f0ec16" />
+<img width="1512" height="826" alt="image" src="https://github.com/user-attachments/assets/41a95d5a-bc14-4296-af85-3ee4ddff1784" />
+
+
+
 ---
 
 ## 📌 Future Improvements
